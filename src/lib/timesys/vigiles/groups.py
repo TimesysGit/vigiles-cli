@@ -58,7 +58,7 @@ def get_archived_groups():
     return timesys.llapi.GET(resource)
 
 
-def create_group(group_name, group_description=None, group_token=None):
+def create_group(group_name, group_description=None, group_token=None, inherit_compliance_settings=None):
     """Create a new group for the current user
 
     Parameters
@@ -67,10 +67,11 @@ def create_group(group_name, group_description=None, group_token=None):
         Name for the new group
     group_description : str, optional
         Description for the new group
-    group_token: str, optional
+    group_token : str, optional
         If group to be created is a subgroup, provide group token of parent
         group
-
+    inherit_compliance_settings : bool, optional
+        Whether the new group inherits its parent's compliance settings
 
     Returns
     -------
@@ -97,6 +98,9 @@ def create_group(group_name, group_description=None, group_token=None):
 
     if group_token:
         data["group_token"] = group_token
+
+    if inherit_compliance_settings is not None:
+        data["inherit_compliance_settings"] = inherit_compliance_settings
 
     return timesys.llapi.POST(resource, data_dict=data)
 

@@ -39,8 +39,21 @@ def get_folders(group_token=None, folder_token=None, archived_only=False):
     return timesys.llapi.GET(resource, data_dict=data)
 
 
-def create_folder(folder_name, description=None, group_token=None, folder_token=None):
+def create_folder(folder_name, description=None, group_token=None, folder_token=None, inherit_compliance_settings=None):
     """Create a new folder with given group/folder token
+
+    Parameters
+    ----------
+    folder_name : str
+        Name for the new folder
+    description : str, optional
+        Description for the new folder
+    group_token : str, optional
+        Group token under which to create the folder
+    folder_token : str, optional
+        Folder token under which to create the folder
+    inherit_compliance_settings : bool, optional
+        Whether the new folder inherits its parent's compliance settings
 
     Returns
     -------
@@ -61,6 +74,8 @@ def create_folder(folder_name, description=None, group_token=None, folder_token=
         data["group_token"] = group_token
     if folder_token:
         data["folder_token"] = folder_token
+    if inherit_compliance_settings is not None:
+        data["inherit_compliance_settings"] = inherit_compliance_settings
 
     return timesys.llapi.POST("/api/v1/vigiles/folders", data_dict=data)
 
