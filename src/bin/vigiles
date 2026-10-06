@@ -252,6 +252,7 @@ def process_args(argv=None):
     parser_folder_create_location_group = parser_folder_create.add_mutually_exclusive_group()
     parser_folder_create_location_group.add_argument('-g', '--group-token', dest="group_token", help="Optional parent group token to create folder in")
     parser_folder_create_location_group.add_argument('-f', '--folder-token', dest="folder_token", help="Optional parent folder token to create folder in")
+    parser_folder_create.add_argument('-i', '--inherit-compliance-settings', dest="inherit_compliance_settings", help="Optional parameter to enable/disable compliance setting inheritance (enabled by default)")
 
     ## Archive
     parser_folder_archive = subparser_folder.add_parser("archive", help="Archive one or more folders")
@@ -277,6 +278,7 @@ def process_args(argv=None):
     parser_group_create.add_argument('group_name', metavar="group-name", help="Name for the new group")
     parser_group_create.add_argument('-d', '--description', dest='description', help="Optional description for the new group")
     parser_group_create.add_argument('-g', '--group-token', dest="group_token", help="Optional parent group token to create a subgroup")
+    parser_group_create.add_argument('-i', '--inherit-compliance-settings', dest="inherit_compliance_settings", help="Optional parameter to enable/disable compliance setting inheritance (enabled by default)")
 
     # group delete
     parser_group_delete = subparser_group.add_parser("delete", help="Delete a group")
@@ -614,7 +616,8 @@ if __name__ == '__main__':
                     parsed_args.folder_name,
                     parsed_args.description,
                     parsed_args.group_token,
-                    parsed_args.folder_token
+                    parsed_args.folder_token,
+                    inherit_compliance_settings=parsed_args.inherit_compliance_settings,
                 )
             elif folder_command == "archive":
                 result = vigiles.folders.archive_folders(
@@ -632,6 +635,7 @@ if __name__ == '__main__':
                     parsed_args.group_name,
                     group_description=parsed_args.description,
                     group_token=parsed_args.group_token,
+                    inherit_compliance_settings=parsed_args.inherit_compliance_settings,
                 )
             elif group_command == "list_active":
                 result = vigiles.groups.get_groups(
