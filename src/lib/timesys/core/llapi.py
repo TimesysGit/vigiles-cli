@@ -186,6 +186,7 @@ class LLAPI:
         request = {
             'headers': {
                 'X-Auth-Signature': self._create_hmac(msg),
+                'User-Agent': f'vigiles-cli/{self.version}',
             },
             'method': method.upper(),
         }
